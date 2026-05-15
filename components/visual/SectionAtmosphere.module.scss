@@ -1,0 +1,281 @@
+@use "sass:color";
+
+$ease-drift: cubic-bezier(0.45, 0, 0.55, 1);
+
+.root {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+  --lf-atm-inset-t: -32%;
+  --lf-atm-inset-r: -18%;
+  --lf-atm-inset-b: -38%;
+  --lf-atm-inset-l: -18%;
+  inset: var(--lf-atm-inset-t) var(--lf-atm-inset-r) var(--lf-atm-inset-b)
+    var(--lf-atm-inset-l);
+  opacity: 0;
+}
+
+.bleedTopTight {
+  --lf-atm-inset-t: -8%;
+}
+
+.bleedBottomTight {
+  --lf-atm-inset-b: -16%;
+}
+
+.orbA,
+.orbB {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.orbBloom {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0.42;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.shard {
+  position: absolute;
+  width: clamp(72px, 14vw, 160px);
+  height: clamp(72px, 14vw, 160px);
+  border-radius: 28%;
+  will-change: transform;
+}
+
+.shardBloom {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  filter: blur(1px);
+  opacity: 0.22;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cyan .orbA {
+  width: min(420px, 55vw);
+  height: min(360px, 48vw);
+  top: -12%;
+  right: -8%;
+  animation: lfDriftA 14s $ease-drift infinite;
+}
+
+.cyan .orbA .orbBloom {
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(94, 239, 255, 0.55),
+    transparent 68%
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * -14px),
+    calc(var(--lf-pointer-tilt-y, 0) * 11px),
+    0
+  );
+}
+
+.cyan .orbB {
+  width: min(280px, 40vw);
+  height: min(240px, 36vw);
+  bottom: -6%;
+  left: -6%;
+  animation: lfDriftB 18s $ease-drift infinite;
+}
+
+.cyan .orbB .orbBloom {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color.change(#6c4dfc, $alpha: 0.45),
+    transparent 70%
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * 17px),
+    calc(var(--lf-pointer-tilt-y, 0) * -13px),
+    0
+  );
+}
+
+.cyan .shard {
+  top: 22%;
+  left: 8%;
+  transform: rotate(-18deg);
+}
+
+.cyan .shardBloom {
+  background: linear-gradient(
+    132deg,
+    rgba(94, 239, 255, 0.2),
+    rgba(108, 77, 252, 0.12)
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * 26px),
+    calc(var(--lf-pointer-tilt-y, 0) * -20px),
+    0
+  );
+}
+
+.violet .orbA {
+  width: min(400px, 52vw);
+  height: min(340px, 46vw);
+  top: 8%;
+  left: -14%;
+  animation: lfDriftB 16s $ease-drift infinite;
+}
+
+.violet .orbA .orbBloom {
+  background: radial-gradient(
+    circle at 55% 45%,
+    rgba(169, 145, 255, 0.5),
+    transparent 70%
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * -12px),
+    calc(var(--lf-pointer-tilt-y, 0) * 13px),
+    0
+  );
+}
+
+.violet .orbB {
+  width: min(300px, 44vw);
+  height: min(260px, 38vw);
+  bottom: -10%;
+  right: -4%;
+  animation: lfDriftA 20s $ease-drift infinite;
+}
+
+.violet .orbB .orbBloom {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(94, 239, 255, 0.32),
+    transparent 72%
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * 15px),
+    calc(var(--lf-pointer-tilt-y, 0) * 10px),
+    0
+  );
+}
+
+.violet .shard {
+  bottom: 18%;
+  right: 12%;
+  transform: rotate(24deg);
+}
+
+.violet .shardBloom {
+  background: linear-gradient(
+    148deg,
+    rgba(169, 145, 255, 0.22),
+    rgba(94, 239, 255, 0.1)
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * -24px),
+    calc(var(--lf-pointer-tilt-y, 0) * 22px),
+    0
+  );
+}
+
+.dual .orbA {
+  width: min(480px, 62vw);
+  height: min(380px, 50vw);
+  top: -18%;
+  left: 18%;
+  animation: lfDriftA 15s $ease-drift infinite;
+}
+
+.dual .orbA .orbBloom {
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 40%,
+    rgba(94, 239, 255, 0.28),
+    transparent 72%
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * -16px),
+    calc(var(--lf-pointer-tilt-y, 0) * -10px),
+    0
+  );
+}
+
+.dual .orbB {
+  width: min(320px, 46vw);
+  height: min(300px, 42vw);
+  bottom: -16%;
+  right: -6%;
+  animation: lfDriftB 17s $ease-drift infinite;
+}
+
+.dual .orbB .orbBloom {
+  background: radial-gradient(
+    circle at 35% 55%,
+    rgba(108, 77, 252, 0.4),
+    transparent 75%
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * 13px),
+    calc(var(--lf-pointer-tilt-y, 0) * 16px),
+    0
+  );
+}
+
+.dual .shard {
+  top: 36%;
+  left: -4%;
+  transform: rotate(12deg);
+}
+
+.dual .shardBloom {
+  background: linear-gradient(
+    118deg,
+    rgba(94, 239, 255, 0.18),
+    rgba(169, 145, 255, 0.14)
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * 22px),
+    calc(var(--lf-pointer-tilt-y, 0) * 16px),
+    0
+  );
+}
+
+@keyframes lfDriftA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(3%, -4%) scale(1.04);
+  }
+}
+
+@keyframes lfDriftB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1.02);
+  }
+
+  50% {
+    transform: translate(-4%, 5%) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    opacity: 1;
+  }
+
+  .orbA,
+  .orbB {
+    animation: none;
+  }
+
+  .orbBloom,
+  .shardBloom {
+    transform: none !important;
+  }
+}

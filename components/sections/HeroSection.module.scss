@@ -1,0 +1,682 @@
+@use "sass:color";
+
+$ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-drift: cubic-bezier(0.45, 0, 0.55, 1);
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+  overflow: visible;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.heroBackdrop {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  pointer-events: none;
+}
+
+.heroCanvasSlot {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: min(100%, var(--lf-max));
+  margin-inline: auto;
+  padding-inline: clamp(1.05rem, 3vw, 2rem);
+  padding-top: calc(var(--lf-header-h, 5.5rem) + clamp(2.25rem, 5.5vh, 3.35rem));
+  padding-bottom: clamp(2.5rem, 6vh, 5rem);
+  pointer-events: auto;
+}
+
+.mesh {
+  position: absolute;
+  inset: -12% -8%;
+  z-index: 0;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.meshParallax {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      rgba(94, 239, 255, 0.028) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(169, 145, 255, 0.032) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  mask-image: radial-gradient(
+    ellipse 78% 62% at 32% 46%,
+    black 0%,
+    transparent 78%
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * 12px),
+    calc(var(--lf-pointer-tilt-y, 0) * -9px),
+    0
+  );
+  will-change: transform;
+}
+
+.aurora {
+  position: absolute;
+  z-index: 1;
+  inset: -28% -18% -22%;
+  pointer-events: none;
+}
+
+.auroraParallax {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background:
+    radial-gradient(
+      ellipse 50% 38% at 22% 42%,
+      rgba(94, 239, 255, 0.09) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 42% 36% at 78% 28%,
+      rgba(169, 145, 255, 0.1) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 36% 32% at 58% 82%,
+      rgba(108, 77, 252, 0.07) 0%,
+      transparent 65%
+    );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * 18px),
+    calc(var(--lf-pointer-tilt-y, 0) * 14px),
+    0
+  );
+  will-change: transform;
+}
+
+.gradientFallback {
+  position: absolute;
+  z-index: 1;
+  inset: -6%;
+  pointer-events: none;
+}
+
+.gradientFallbackParallax {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 70% 36%,
+      rgba(169, 145, 255, 0.14) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 65% 48% at 72% 62%,
+      rgba(94, 239, 255, 0.1) 0%,
+      transparent 65%
+    );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * -14px),
+    calc(var(--lf-pointer-tilt-y, 0) * 11px),
+    0
+  );
+  will-change: transform;
+}
+
+.orbits {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orb,
+.orb2 {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.heroOrbBloom {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.26;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 42% 42%,
+    rgba(94, 239, 255, 0.28) 0%,
+    transparent 72%
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * -16px),
+    calc(var(--lf-pointer-tilt-y, 0) * 12px),
+    0
+  );
+  will-change: transform;
+}
+
+.heroOrbBloomSecondary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(169, 145, 255, 0.24) 0%,
+    transparent 74%
+  );
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * 20px),
+    calc(var(--lf-pointer-tilt-y, 0) * -14px),
+    0
+  );
+}
+
+.orb {
+  width: clamp(160px, 24vw, 280px);
+  height: clamp(160px, 24vw, 280px);
+  left: -4%;
+  top: 22%;
+}
+
+.orb2 {
+  width: clamp(190px, 30vw, 340px);
+  height: clamp(190px, 30vw, 340px);
+  right: -2%;
+  bottom: 12%;
+}
+
+.ring {
+  position: absolute;
+  width: clamp(380px, 52vw, 640px);
+  height: clamp(380px, 52vw, 640px);
+  right: -6%;
+  top: 50%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 48px rgba(94, 239, 255, 0.032);
+  opacity: 0.22;
+  transform: translate3d(
+    calc(var(--lf-pointer-tilt-x, 0) * 11px),
+    calc(-50% + var(--lf-pointer-tilt-y, 0) * 16px),
+    0
+  );
+  will-change: transform;
+}
+
+.canvasLayer {
+  position: absolute;
+  top: 50%;
+  right: clamp(2vw, 5vw, 10vw);
+  transform: translate(
+    clamp(-20px, -3vw, -48px),
+    -50%
+  );
+  width: clamp(300px, min(48vw, min(52vh, 52dvh)), 720px);
+  height: clamp(300px, min(56vh, min(52vw, 52dvh)), 680px);
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.canvasInner {
+  width: 100%;
+  height: 100%;
+  animation: canvasRevealWide 1.35s $ease-smooth 0.2s both;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-bottom: clamp(1.5rem, 5vh, 3rem);
+  }
+
+  .heroCanvasSlot {
+    position: relative;
+    z-index: 1;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    margin-left: 0;
+    flex: 0 0 auto;
+    order: 2;
+    min-height: clamp(260px, min(58vw, 52dvh), 500px);
+    pointer-events: none;
+  }
+
+  .heroContent {
+    order: 1;
+    flex: 0 1 auto;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-bottom: clamp(0.75rem, 2.5vh, 1.5rem);
+  }
+
+  .canvasLayer {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, clamp(300px, 94vw, 560px));
+    height: clamp(280px, min(58vw, 54dvh), 500px);
+    margin: clamp(-0.25rem, -0.5vw, 0rem) auto 0;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ring {
+    opacity: 0.12;
+  }
+}
+
+.canvasWait {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 30%,
+    rgba(108, 77, 252, 0.28) 0%,
+    transparent 70%
+  );
+  opacity: 0.45;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  max-width: min(590px, 85vw);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.4vw, 1.65rem);
+}
+
+.inner > * {
+  animation: fadeRise 1.05s $ease-smooth both;
+}
+
+.inner > *:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+.inner > *:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.inner > *:nth-child(3) {
+  animation-delay: 0.22s;
+}
+
+.inner > *:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.inner > *:nth-child(5) {
+  animation-delay: 0.38s;
+}
+
+.trust {
+  margin: 0;
+}
+
+.trustLine {
+  display: inline-block;
+  letter-spacing: 0.04em;
+  font-size: clamp(0.58rem, 1.05vw, 0.73rem);
+  color: rgba(219, 230, 255, 0.72);
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(2.15rem, 4.75vw + 0.85rem, 3.62rem);
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.headlineText {
+  display: inline;
+  color: var(--lf-headline);
+  text-shadow: var(--lf-headline-shadow);
+}
+
+.lead {
+  margin: 0;
+  color: var(--lf-muted);
+  font-size: clamp(0.94rem, 1.08vw + 0.74rem, 1.125rem);
+  line-height: 1.72;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: clamp(0.72rem, 2vw, 1rem);
+}
+
+.metric {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(0.92rem, 2vw, 1.06rem)
+    clamp(1rem, 2.3vw, 1.35rem);
+  border-radius: calc(var(--lf-radius-xl) - 8px);
+  background: linear-gradient(
+    154deg,
+    color.change(#0e1227, $alpha: 0.94) 0%,
+    color.change(#090c1c, $alpha: 0.92) 100%
+  );
+  box-shadow:
+    inset 0 0 28px rgba(94, 239, 255, 0.06),
+    0 12px 40px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.55s $ease-smooth,
+    box-shadow 0.55s $ease-smooth;
+}
+
+.metricGlow {
+  position: absolute;
+  inset: -40%;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(94, 239, 255, 0.22) 0%,
+    transparent 55%
+  );
+  transition: opacity 0.65s $ease-smooth;
+}
+
+.metricGlow2 {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(169, 145, 255, 0.2) 0%,
+    transparent 55%
+  );
+}
+
+.metricGlow3 {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(108, 77, 252, 0.18) 0%,
+    transparent 55%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .metric:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 36px rgba(94, 239, 255, 0.1),
+      0 20px 48px rgba(0, 0, 0, 0.28);
+  }
+
+  .metric:hover .metricGlow {
+    opacity: 1;
+  }
+}
+
+.metricLabel {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  opacity: 0.66;
+}
+
+.metricValue {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 0.36rem;
+  font-size: clamp(0.85rem, 2vw + 0.72rem, 0.94rem);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem clamp(1.2rem, 3vw, 2rem);
+  margin-top: 0.4rem;
+}
+
+.heroAction {
+  flex-shrink: 0;
+}
+
+@keyframes meshDrift {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-2.5%, 1.5%) rotate(1.2deg);
+  }
+}
+
+@keyframes auroraFlow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.78;
+  }
+
+  33% {
+    transform: translate(3%, -2%) scale(1.04);
+    opacity: 0.92;
+  }
+
+  66% {
+    transform: translate(-2%, 3%) scale(1.02);
+    opacity: 0.84;
+  }
+}
+
+@keyframes gradientPulse {
+  from {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0.62;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes orbFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(18px, -22px) scale(1.08);
+  }
+}
+
+@keyframes ringSpin {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+@keyframes canvasRevealWide {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+    filter: blur(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes canvasFloatWide {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes waitPulse {
+  from {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 0.52;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes metricPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes btnSheen {
+  0% {
+    transform: translateX(-60%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes ribbonSheen {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBackdrop,
+  .heroCanvasSlot {
+    transform: none !important;
+  }
+
+  .meshParallax,
+  .auroraParallax,
+  .gradientFallbackParallax,
+  .heroOrbBloom,
+  .heroOrbBloomSecondary {
+    transform: none !important;
+  }
+
+  .ring {
+    transform: translateY(-50%) !important;
+  }
+
+  .mesh,
+  .aurora,
+  .gradientFallback,
+  .orb,
+  .orb2,
+  .ring,
+  .canvasLayer,
+  .canvasInner,
+  .canvasWait,
+  .inner > *,
+  .trustLine,
+  .headlineText,
+  .heroAction {
+    animation: none !important;
+  }
+
+  .canvasLayer {
+    visibility: hidden;
+  }
+
+  .inner > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .canvasWait {
+    opacity: 0.45;
+  }
+
+  .trustLine {
+    color: var(--lf-muted);
+  }
+
+  .headlineText {
+    text-shadow: none;
+  }
+
+  .gradientFallbackParallax {
+    opacity: 0.92;
+    background:
+      radial-gradient(
+          circle at 70% 40%,
+          rgba(169, 145, 255, 0.45) 0%,
+          transparent 62%
+        )
+        rgba(94, 239, 255, 0.12),
+      radial-gradient(
+        ellipse at 60% 64%,
+        rgba(94, 239, 255, 0.28) 0%,
+        transparent 55%
+      );
+  }
+}

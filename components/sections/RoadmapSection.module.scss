@@ -1,0 +1,405 @@
+@use "sass:color";
+
+.section {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--lf-max));
+  margin-inline: auto;
+  padding-inline: clamp(1.05rem, 3vw, 2rem);
+  padding-block: clamp(3.6rem, 9vw, 6.84rem)
+    clamp(3.74rem, 8vw, 6.82rem);
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+}
+
+.motionRoot {
+  display: contents;
+}
+
+.intro {
+  max-width: min(720px, 100%);
+  margin-bottom: clamp(2.1rem, 5vw, 3.1rem);
+  padding-bottom: 0;
+}
+
+.introDivider {
+  display: block;
+  height: 1px;
+  margin-top: clamp(1.25rem, 3vw, 1.85rem);
+  border-radius: 1px;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    rgba(169, 145, 255, 0.22) 0%,
+    rgba(148, 180, 255, 0.14) 38%,
+    rgba(94, 239, 255, 0.08) 72%,
+    transparent 100%
+  );
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
+}
+
+.overline {
+  margin: 0 0 0.86rem;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  color: var(--lf-muted);
+}
+
+.headline {
+  margin: 0 0 0.92rem;
+  font-size: clamp(1.9rem, 3.85vw + 1rem, 2.94rem);
+  letter-spacing: -0.034em;
+  line-height: 1.06;
+  color: var(--lf-headline);
+  text-shadow: var(--lf-headline-shadow);
+}
+
+.body {
+  margin: 0;
+  color: var(--lf-muted);
+  line-height: 1.72;
+  font-size: clamp(0.94rem, 1.5vw, 1.02rem);
+}
+
+.timelineTrack {
+  --timeline-axis: clamp(30px, 5.25vw, 40px);
+  position: relative;
+  padding: 0 0 0 clamp(0.25rem, 1.5vw, 0.5rem);
+}
+
+.timelineRail {
+  display: block;
+  position: absolute;
+  left: calc(var(--timeline-axis) - 0.5px);
+  top: clamp(2.65rem, 6.2vw, 3.35rem);
+  bottom: clamp(2.65rem, 6.2vw, 3.35rem);
+  width: 1px;
+  border-radius: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(94, 239, 255, 0.26) 0%,
+    rgba(169, 145, 255, 0.16) 48%,
+    rgba(108, 77, 252, 0.1) 100%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+  transform-origin: center top;
+  backface-visibility: hidden;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 3.6vw, 2.1rem);
+  perspective: 1100px;
+  perspective-origin: 50% 0%;
+}
+
+.node {
+  position: relative;
+  padding: 0 clamp(0.35rem, 1.5vw, 0.65rem) 0 clamp(3.25rem, 9vw, 4.75rem);
+}
+
+.nodeLift {
+  position: relative;
+  width: 100%;
+}
+
+.nodeLift::before {
+  content: "";
+  position: absolute;
+  left: calc(
+    var(--timeline-axis) - 0.5px - clamp(3.25rem, 9vw, 4.75rem)
+  );
+  top: 50%;
+  z-index: 2;
+  width: clamp(14px, 3.6vw, 24px);
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(94, 239, 255, 0.55) 0%,
+    rgba(169, 145, 255, 0.42) 100%
+  );
+  box-shadow:
+    0 0 12px rgba(94, 239, 255, 0.14),
+    0 0 20px rgba(169, 145, 255, 0.08);
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+.nodeShell {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1rem, 2.8vw, 1.45rem);
+  align-items: start;
+  padding: clamp(1.2rem, 2.8vw, 1.55rem) clamp(1.15rem, 2.8vw, 1.65rem)
+    clamp(1.25rem, 3vw, 1.72rem);
+  padding-left: calc(clamp(1.15rem, 2.8vw, 1.65rem) + 6px);
+  border-radius: var(--lf-radius-xl);
+  overflow: hidden;
+  background: linear-gradient(
+    152deg,
+    rgba(18, 20, 42, 0.88) 0%,
+    rgba(8, 10, 22, 0.94) 52%,
+    rgba(10, 11, 26, 0.98) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(148, 180, 255, 0.09),
+    0 18px 48px rgba(4, 6, 16, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    box-shadow 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 0, 0);
+}
+
+.nodeShell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16%;
+  bottom: 16%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(94, 239, 255, 0.45) 0%,
+    rgba(169, 145, 255, 0.28) 50%,
+    rgba(108, 77, 252, 0.2) 100%
+  );
+  opacity: 0.88;
+  box-shadow: 4px 0 18px rgba(94, 239, 255, 0.06);
+}
+
+.nodeShell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(169, 145, 255, 0.35),
+    rgba(94, 239, 255, 0.28),
+    transparent
+  );
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .node:hover .nodeShell {
+    transform: translate3d(0, -2px, 0);
+    box-shadow:
+      0 0 0 1px rgba(169, 145, 255, 0.14),
+      0 24px 56px rgba(4, 8, 18, 0.48),
+      0 0 40px rgba(169, 145, 255, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+}
+
+.nodeGlyph {
+  display: grid;
+  place-items: center;
+  width: clamp(3.15rem, 8vw, 4rem);
+  height: clamp(3.15rem, 8vw, 4rem);
+  flex-shrink: 0;
+  border-radius: clamp(14px, 2vw, 18px);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 90% 70% at 35% 18%,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 52%
+    ),
+    linear-gradient(
+      152deg,
+      rgba(32, 36, 62, 0.95) 0%,
+      rgba(14, 16, 34, 0.98) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(148, 180, 255, 0.11),
+    0 8px 22px rgba(4, 6, 18, 0.38);
+}
+
+.nodeIcon {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 36px;
+  height: 36px;
+  color: color.change(#c8b8ff, $alpha: 0.92);
+  filter: drop-shadow(0 0 12px rgba(169, 145, 255, 0.28));
+}
+
+.node.complete .nodeIcon {
+  color: color.change(#7ef0d8, $alpha: 0.95);
+  filter: drop-shadow(0 0 12px rgba(94, 239, 255, 0.32));
+}
+
+.node.live .nodeIcon {
+  color: color.change(#9ae8ff, $alpha: 0.96);
+  filter: drop-shadow(0 0 14px rgba(94, 239, 255, 0.38));
+}
+
+.node.planned .nodeIcon {
+  color: color.change(#b4a8e0, $alpha: 0.72);
+  filter: none;
+}
+
+.nodeBody {
+  min-width: 0;
+  padding-top: 0.12rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.88rem;
+  border-radius: 999px;
+  background: rgba(12, 14, 28, 0.72);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: rgba(219, 230, 255, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(148, 180, 255, 0.1);
+  margin-bottom: 0.62rem;
+}
+
+.node.complete .badge {
+  color: rgba(168, 240, 224, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(94, 239, 255, 0.18);
+}
+
+.node.live .badge {
+  color: rgba(200, 232, 255, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(94, 239, 255, 0.22);
+}
+
+.epochTitle {
+  margin: 0 0 0.58rem;
+  font-size: clamp(1.18rem, 2vw + 0.85rem, 1.42rem);
+  letter-spacing: -0.024em;
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgba(244, 247, 255, 0.96);
+}
+
+.epochBody {
+  margin: 0;
+  color: var(--lf-muted);
+  line-height: 1.64;
+  max-width: 58ch;
+  font-size: 0.94rem;
+}
+
+.node.complete .nodeShell {
+  box-shadow:
+    0 0 0 1px rgba(94, 239, 255, 0.1),
+    0 18px 48px rgba(4, 6, 16, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.node.live .nodeShell {
+  box-shadow:
+    0 0 0 1px rgba(169, 145, 255, 0.16),
+    0 18px 48px rgba(4, 6, 16, 0.42),
+    0 0 40px rgba(169, 145, 255, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.node.planned .nodeShell {
+  opacity: 0.94;
+}
+
+.node.complete .nodeLift::before {
+  background: linear-gradient(
+    90deg,
+    rgba(126, 240, 216, 0.7) 0%,
+    rgba(94, 239, 255, 0.35) 100%
+  );
+  box-shadow:
+    0 0 14px rgba(94, 239, 255, 0.2),
+    0 0 24px rgba(126, 240, 216, 0.08);
+}
+
+.node.live .nodeLift::before {
+  background: linear-gradient(
+    90deg,
+    rgba(154, 232, 255, 0.75) 0%,
+    rgba(169, 145, 255, 0.38) 100%
+  );
+  box-shadow:
+    0 0 16px rgba(94, 239, 255, 0.18),
+    0 0 22px rgba(169, 145, 255, 0.1);
+}
+
+.node.planned .nodeLift::before {
+  opacity: 0.72;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 180, 255, 0.38) 0%,
+    rgba(108, 77, 252, 0.22) 100%
+  );
+  box-shadow: 0 0 10px rgba(148, 180, 255, 0.08);
+}
+
+.node.complete .nodeShell::after {
+  background: linear-gradient(
+    180deg,
+    rgba(126, 240, 216, 0.55) 0%,
+    rgba(94, 239, 255, 0.22) 70%,
+    rgba(94, 239, 255, 0.1) 100%
+  );
+}
+
+.node.live .nodeShell::after {
+  background: linear-gradient(
+    180deg,
+    rgba(154, 232, 255, 0.52) 0%,
+    rgba(169, 145, 255, 0.28) 55%,
+    rgba(108, 77, 252, 0.16) 100%
+  );
+}
+
+.node.planned .nodeShell::after {
+  opacity: 0.55;
+  background: linear-gradient(
+    180deg,
+    rgba(180, 168, 224, 0.35) 0%,
+    rgba(108, 77, 252, 0.12) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline {
+    text-shadow: none;
+  }
+
+  .headlineWord {
+    will-change: auto;
+  }
+
+  .node:hover .nodeShell {
+    transform: none;
+  }
+
+  .timelineRail {
+    opacity: 0.35;
+  }
+}

@@ -1,0 +1,131 @@
+@use "sass:color";
+
+$ease: cubic-bezier(0.33, 1, 0.68, 1);
+$dur: 0.34s;
+
+.root {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  border: 1px solid rgba(148, 170, 220, 0.14);
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.032em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: rgba(234, 240, 255, 0.92);
+  background: linear-gradient(
+    168deg,
+    color.change(#14182e, $alpha: 0.94) 0%,
+    color.change(#0b0d18, $alpha: 0.98) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 2px 6px rgba(0, 0, 0, 0.16),
+    0 8px 24px rgba(2, 4, 12, 0.28);
+  transition:
+    border-color $dur $ease,
+    color $dur $ease,
+    box-shadow $dur $ease,
+    background $dur $ease;
+}
+
+.sm {
+  font-size: 0.8rem;
+  padding: 0.54rem clamp(1.05rem, 2.5vw, 1.42rem);
+}
+
+.md {
+  font-size: 0.84rem;
+  padding: 0.64rem clamp(1.18rem, 2.7vw, 1.52rem);
+}
+
+.lg {
+  font-size: 0.88rem;
+  padding: 0.78rem clamp(1.42rem, 3.2vw, 1.78rem);
+}
+
+.block {
+  width: 100%;
+}
+
+.toneViolet {
+  border-color: rgba(168, 150, 210, 0.18);
+  background: linear-gradient(
+    168deg,
+    color.change(#1c1630, $alpha: 0.92) 0%,
+    color.change(#0e0b1a, $alpha: 0.97) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    0 8px 26px rgba(6, 4, 18, 0.32);
+}
+
+.root:focus-visible {
+  outline: none;
+  border-color: rgba(130, 190, 230, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 2px 6px rgba(0, 0, 0, 0.16),
+    0 8px 24px rgba(2, 4, 12, 0.28),
+    0 0 0 2px rgba(8, 10, 20, 0.95),
+    0 0 0 4px rgba(100, 160, 210, 0.18);
+}
+
+.toneViolet:focus-visible {
+  border-color: rgba(180, 165, 230, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    0 8px 26px rgba(6, 4, 18, 0.32),
+    0 0 0 2px rgba(8, 10, 20, 0.95),
+    0 0 0 4px rgba(150, 130, 210, 0.2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover {
+    border-color: rgba(170, 200, 240, 0.22);
+    color: #fafcff;
+    background: linear-gradient(
+      168deg,
+      color.change(#1a1f38, $alpha: 0.97) 0%,
+      color.change(#0f111f, $alpha: 0.99) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 3px 8px rgba(0, 0, 0, 0.12),
+      0 12px 32px rgba(2, 4, 16, 0.32);
+  }
+
+  .toneViolet:hover {
+    border-color: rgba(190, 175, 235, 0.26);
+    background: linear-gradient(
+      168deg,
+      color.change(#241d3a, $alpha: 0.94) 0%,
+      color.change(#12101f, $alpha: 0.98) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.095),
+      0 3px 8px rgba(0, 0, 0, 0.14),
+      0 12px 34px rgba(8, 4, 22, 0.34);
+  }
+}
+
+.root:active {
+  transition-duration: 0.12s;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 2px 8px rgba(0, 0, 0, 0.22),
+    0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition-duration: 0.01ms;
+  }
+}

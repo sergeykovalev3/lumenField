@@ -1,0 +1,607 @@
+@use "sass:color";
+
+$ease-treasury-hover: cubic-bezier(0.22, 1, 0.36, 1);
+$dur-treasury-hover: 0.78s;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--lf-max));
+  margin-inline: auto;
+  padding-inline: clamp(1.05rem, 3vw, 2rem);
+  padding-block: clamp(3.8rem, 8vw, 6.5rem);
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+}
+
+.motionRoot {
+  display: contents;
+}
+
+.header {
+  max-width: min(62ch, 100%);
+  margin-bottom: clamp(2.35rem, 4.5vw, 3.45rem);
+  padding-bottom: 0;
+}
+
+.headerDivider {
+  display: block;
+  height: 1px;
+  margin-top: clamp(1.35rem, 3vw, 2rem);
+  border-radius: 1px;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 180, 255, 0.22) 0%,
+    rgba(94, 239, 255, 0.12) 42%,
+    rgba(148, 180, 255, 0.06) 78%,
+    transparent 100%
+  );
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.overline {
+  margin: 0 0 0.86rem;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  color: var(--lf-muted);
+}
+
+.headline {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.88rem, 3.6vw + 1rem, 2.86rem);
+  letter-spacing: -0.034em;
+  line-height: 1.05;
+  color: var(--lf-headline);
+  text-shadow: var(--lf-headline-shadow);
+}
+
+.headlineWord {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.body {
+  margin: 0;
+  color: var(--lf-muted);
+  line-height: 1.72;
+  font-size: clamp(0.94rem, 1.5vw, 1.02rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.05rem, 2.2vw, 1.45rem);
+  perspective: 1100px;
+  perspective-origin: 50% 0%;
+}
+
+.panelLift,
+.panelWideLift {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.panelLift > .panel,
+.panelWideLift > .panelWide {
+  flex: 1;
+  width: 100%;
+}
+
+@media (min-width: 880px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .panelWideLift {
+    grid-column: 1 / -1;
+  }
+}
+
+@mixin glass-panel {
+  position: relative;
+  border-radius: var(--lf-radius-xl);
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  background:
+    linear-gradient(
+      152deg,
+      rgba(18, 22, 44, 0.82) 0%,
+      rgba(8, 10, 24, 0.94) 48%,
+      rgba(10, 12, 28, 0.98) 100%
+    );
+  box-shadow:
+    0 0 0 1px rgba(148, 180, 255, 0.09),
+    0 22px 56px rgba(4, 6, 16, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    box-shadow $dur-treasury-hover $ease-treasury-hover,
+    transform $dur-treasury-hover $ease-treasury-hover;
+}
+
+@mixin panel-top-glow {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(94, 239, 255, 0.42),
+    rgba(169, 145, 255, 0.28),
+    transparent
+  );
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.panel,
+.panelWide {
+  @include glass-panel;
+}
+
+.panel::before,
+.panelWide::before {
+  @include panel-top-glow;
+  transition: opacity $dur-treasury-hover $ease-treasury-hover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover::before,
+  .panelWide:hover::before {
+    opacity: 0.95;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1.35rem, 2.8vw, 1.72rem) clamp(1.35rem, 2.8vw, 1.65rem)
+    clamp(1.45rem, 3vw, 1.85rem);
+  min-height: clamp(210px, 26vw, 248px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow:
+      0 0 0 1px rgba(94, 239, 255, 0.14),
+      0 28px 64px rgba(4, 8, 22, 0.52),
+      0 0 48px rgba(94, 239, 255, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+}
+
+.panelWide {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+  align-items: stretch;
+  padding: clamp(1.45rem, 3vw, 2rem) clamp(1.35rem, 3vw, 2rem)
+    clamp(1.55rem, 3vw, 2.1rem);
+  background:
+    linear-gradient(
+      158deg,
+      color.change(#0e1430, $alpha: 0.9) 0%,
+      color.change(#070916, $alpha: 0.96) 55%,
+      color.change(#060814, $alpha: 0.98) 100%
+    ),
+    radial-gradient(
+      ellipse 90% 80% at 100% 0%,
+      rgba(94, 239, 255, 0.08) 0%,
+      transparent 55%
+    );
+}
+
+@media (min-width: 900px) {
+  .panelWide {
+    grid-template-columns: minmax(auto, min(52%, 520px)) minmax(200px, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 3.25rem);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panelWide:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow:
+      0 0 0 1px rgba(148, 180, 255, 0.12),
+      0 26px 68px rgba(4, 8, 20, 0.5),
+      0 0 56px rgba(94, 239, 255, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+}
+
+.panelWideCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.panelWideCopy .sub {
+  margin-top: 0.35rem;
+}
+
+.metricLead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.58rem;
+  margin: 0 0 0.15rem;
+}
+
+.metricLeadWide {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(0.85rem, 2.5vw, 1.15rem);
+}
+
+@media (max-width: 520px) {
+  .metricLeadWide {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.label {
+  margin: 0;
+  max-width: 20ch;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  color: rgba(219, 230, 255, 0.55);
+  transition: color 0.55s $ease-treasury-hover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover .label,
+  .panelWide:hover .label {
+    color: rgba(232, 238, 252, 0.72);
+  }
+}
+
+.metricLeadWide .label {
+  max-width: min(28ch, 100%);
+}
+
+.labelGlyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(3.35rem, 9.5vw, 4.35rem);
+  height: clamp(3.35rem, 9.5vw, 4.35rem);
+  flex-shrink: 0;
+  border-radius: clamp(14px, 2.2vw, 18px);
+  isolation: isolate;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0) scale(1);
+  background: linear-gradient(
+    148deg,
+    rgba(94, 239, 255, 0.14),
+    rgba(26, 32, 58, 0.55) 48%,
+    rgba(108, 77, 252, 0.12)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 1px rgba(148, 180, 255, 0.1),
+    0 12px 36px rgba(4, 8, 20, 0.45);
+  transition:
+    box-shadow $dur-treasury-hover $ease-treasury-hover,
+    transform $dur-treasury-hover $ease-treasury-hover,
+    filter $dur-treasury-hover $ease-treasury-hover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover .labelGlyph,
+  .panelWide:hover .labelGlyph {
+    transform: translate3d(0, -2px, 0) scale(1.03);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 0 1px rgba(94, 239, 255, 0.22),
+      0 16px 44px rgba(4, 10, 24, 0.55),
+      0 0 32px rgba(94, 239, 255, 0.12);
+    filter: saturate(1.08);
+  }
+}
+
+.labelGlyph::before {
+  content: "";
+  position: absolute;
+  inset: -55%;
+  z-index: 0;
+  opacity: 0.55;
+  background: conic-gradient(
+    from 120deg,
+    transparent 0deg,
+    rgba(94, 239, 255, 0.22) 55deg,
+    rgba(200, 178, 255, 0.28) 110deg,
+    rgba(94, 239, 255, 0.18) 165deg,
+    transparent 220deg
+  );
+  pointer-events: none;
+}
+
+.labelIcon {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  color: color.change(#8af4ff, $alpha: 0.94);
+  filter: drop-shadow(0 0 14px rgba(94, 239, 255, 0.35));
+}
+
+@keyframes treasuryGlyphIrid {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes treasuryIconShimmer {
+  0%,
+  100% {
+    color: color.change(#7ef0ff, $alpha: 0.96);
+    filter: drop-shadow(0 0 12px rgba(94, 239, 255, 0.32));
+  }
+
+  40% {
+    color: color.change(#d4c8ff, $alpha: 0.94);
+    filter: drop-shadow(0 0 18px rgba(184, 164, 255, 0.42));
+  }
+
+  72% {
+    color: color.change(#9ae8ff, $alpha: 0.96);
+    filter: drop-shadow(0 0 14px rgba(120, 220, 255, 0.38));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .labelGlyph::before {
+    animation: treasuryGlyphIrid 14s linear infinite;
+  }
+
+  .panel:nth-child(1) .labelIcon {
+    animation: treasuryIconShimmer 5.2s ease-in-out infinite;
+  }
+
+  .panel:nth-child(2) .labelIcon {
+    animation: treasuryIconShimmer 5.6s ease-in-out infinite 0.6s;
+  }
+
+  .panel:nth-child(3) .labelIcon {
+    animation: treasuryIconShimmer 5.4s ease-in-out infinite 1.2s;
+  }
+
+  .panelWide .labelIcon {
+    animation: treasuryIconShimmer 6s ease-in-out infinite 0.4s;
+  }
+}
+
+.value {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.58rem, 4.2vw + 0.88rem, 2.38rem);
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+  color: #f4f7ff;
+  text-shadow: 0 0 42px rgba(94, 239, 255, 0.12);
+  transition: text-shadow 0.7s $ease-treasury-hover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover .value {
+    text-shadow:
+      0 0 48px rgba(94, 239, 255, 0.18),
+      0 0 72px rgba(169, 145, 255, 0.08);
+  }
+}
+
+.sub {
+  margin: auto 0 0;
+  padding-top: 0.35rem;
+  color: rgba(219, 230, 255, 0.62);
+  line-height: 1.58;
+  font-size: 0.88rem;
+  border-top: 1px solid rgba(148, 180, 255, 0.08);
+}
+
+.wideTitle {
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.22rem, 2vw + 0.85rem, 1.52rem);
+  letter-spacing: -0.022em;
+  line-height: 1.18;
+  color: rgba(242, 247, 255, 0.96);
+}
+
+.sparkWrap {
+  position: relative;
+  min-height: clamp(160px, 28vw, 220px);
+  border-radius: 18px;
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  opacity: 0;
+  background: linear-gradient(
+    168deg,
+    rgba(8, 10, 22, 0.65) 0%,
+    rgba(12, 16, 36, 0.4) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(148, 180, 255, 0.08),
+    inset 0 -24px 48px rgba(0, 0, 0, 0.35);
+  transition: box-shadow $dur-treasury-hover $ease-treasury-hover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panelWide:hover .sparkWrap {
+    box-shadow:
+      inset 0 0 0 1px rgba(94, 239, 255, 0.14),
+      inset 0 -24px 48px rgba(0, 0, 0, 0.32),
+      0 0 40px rgba(94, 239, 255, 0.06);
+  }
+}
+
+.sparkRail {
+  display: grid;
+  grid-auto-flow: column;
+  gap: clamp(0.42rem, 1.5vw, 0.62rem);
+  align-items: end;
+  justify-content: center;
+  height: 100%;
+  min-height: clamp(132px, 22vw, 188px);
+}
+
+.spark {
+  position: relative;
+  width: clamp(36px, 6.5vw, 56px);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(94, 239, 255, 0.38) 0%,
+    rgba(94, 239, 255, 0.06) 42%,
+    rgba(108, 77, 252, 0.12) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 28px rgba(94, 239, 255, 0.08);
+  overflow: hidden;
+  transition: box-shadow 0.72s $ease-treasury-hover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panelWide:hover .spark {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 0 36px rgba(94, 239, 255, 0.12);
+  }
+}
+
+.spark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 38%
+  );
+  pointer-events: none;
+}
+
+.sparkRail .spark:nth-child(1) {
+  height: clamp(64px, 14vw, 108px);
+}
+
+.sparkRail .spark:nth-child(2) {
+  height: clamp(96px, 18vw, 158px);
+}
+
+.sparkRail .spark:nth-child(3) {
+  height: clamp(118px, 22vw, 198px);
+}
+
+.sparkRail .spark:nth-child(4) {
+  height: clamp(88px, 16vw, 148px);
+}
+
+.sparkRail .spark:nth-child(5) {
+  height: clamp(132px, 24vw, 224px);
+}
+
+@keyframes treasurySparkPulse {
+  0%,
+  100% {
+    opacity: 0.88;
+    filter: brightness(1);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sparkRail .spark {
+    animation: treasurySparkPulse 5.5s ease-in-out infinite;
+  }
+
+  .sparkRail .spark:nth-child(2) {
+    animation-delay: 0.35s;
+  }
+
+  .sparkRail .spark:nth-child(3) {
+    animation-delay: 0.7s;
+  }
+
+  .sparkRail .spark:nth-child(4) {
+    animation-delay: 1.05s;
+  }
+
+  .sparkRail .spark:nth-child(5) {
+    animation-delay: 1.4s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panelWide,
+  .labelGlyph,
+  .sparkWrap,
+  .spark,
+  .label,
+  .value,
+  .panel::before,
+  .panelWide::before {
+    transition: none;
+  }
+
+  .sparkWrap {
+    opacity: 1;
+  }
+
+  .panel,
+  .panelWide {
+    transform: none;
+  }
+
+  .panel:hover .labelGlyph,
+  .panelWide:hover .labelGlyph {
+    transform: none;
+    filter: none;
+  }
+
+  .sparkRail .spark {
+    animation: none;
+  }
+
+  .labelGlyph::before {
+    animation: none;
+    opacity: 0.28;
+    transform: none;
+  }
+
+  .labelIcon {
+    animation: none;
+  }
+
+  .headline {
+    text-shadow: none;
+  }
+
+  .headlineWord {
+    will-change: auto;
+  }
+}

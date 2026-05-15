@@ -1,0 +1,128 @@
+.section {
+  width: min(100%, var(--lf-max));
+  margin-inline: auto;
+  padding-inline: clamp(1.05rem, 3vw, 2rem);
+  padding-block: clamp(3.94rem, 10vw, 7.94rem)
+    clamp(5.4rem, 14vw, 9.94rem);
+}
+
+.intro {
+  max-width: min(740px, 100%);
+  display: grid;
+  gap: 1rem;
+}
+
+@mixin shimmer-base {
+  position: relative;
+  overflow: clip;
+  border-radius: 10px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: -30%;
+    width: clamp(120px, 40%, 340px);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(94, 239, 255, 0.18),
+      transparent
+    );
+    animation: glide 2800ms ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmerWide::after,
+  .shimmerTitle::after,
+  .shimmerLine::after,
+  .shimmerLineShort::after,
+  .shimmerCell::after,
+  .shimmerCellShort::after,
+  .shimmerCellTiny::after {
+    animation: none !important;
+  }
+}
+
+@keyframes glide {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+.shimmerWide {
+  @include shimmer-base;
+  height: 0.92rem;
+  width: clamp(148px, 28vw, 240px);
+  background: rgba(168, 196, 255, 0.12);
+}
+
+.shimmerTitle {
+  @include shimmer-base;
+  height: clamp(2.4rem, 6vw + 1.92rem, 3.92rem);
+  width: clamp(248px, 58vw, 540px);
+  background: rgba(168, 196, 255, 0.16);
+  border-radius: 18px;
+}
+
+.shimmerLine,
+.shimmerLineShort {
+  @include shimmer-base;
+  height: 0.86rem;
+  background: rgba(168, 196, 255, 0.1);
+}
+
+.shimmerLine {
+  width: 100%;
+  max-width: 580px;
+}
+
+.shimmerLineShort {
+  width: min(460px, 90%);
+}
+
+.table {
+  margin-top: clamp(2.54rem, 5vw, 3.94rem);
+  border-radius: var(--lf-radius-xl);
+  overflow: clip;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.85fr)
+    repeat(3, minmax(88px, 1fr)) minmax(72px, 0.92fr);
+  gap: 1rem;
+  padding: clamp(1.06rem, 3vw, 1.94rem)
+    clamp(1.4rem, 3vw, 2.94rem);
+  align-items: center;
+
+}
+
+.shimmerCell {
+  @include shimmer-base;
+  height: clamp(22px, 4vw, 38px);
+  background: rgba(168, 196, 255, 0.18);
+}
+
+.shimmerCellShort {
+  @include shimmer-base;
+  height: clamp(20px, 3.5vw, 34px);
+  background: rgba(168, 196, 255, 0.12);
+}
+
+.shimmerCellTiny {
+  @include shimmer-base;
+  height: clamp(16px, 3vw, 28px);
+  background: rgba(168, 196, 255, 0.1);
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: minmax(100px, 1.5fr)
+      repeat(3, minmax(72px, 1fr)) minmax(60px, 0.92fr);
+  }
+}
